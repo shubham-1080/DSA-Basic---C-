@@ -11,6 +11,7 @@ public:
         right = NULL;
     }
 };
+// Left to Right
 void PrintLevel(TreeNode* root, int level){
     if(root == NULL) return;
     if(level == 1){
@@ -19,6 +20,17 @@ void PrintLevel(TreeNode* root, int level){
     }  
     PrintLevel(root->left,level-1);
     PrintLevel(root->right,level-1);
+    return;
+}
+//Right to Left
+void PrintLevelRtoL(TreeNode* root, int level){
+    if(root == NULL) return;
+    if(level == 1){
+        cout<<root->val<<"->";
+        return;
+    }  
+    PrintLevel(root->right,level-1);
+    PrintLevel(root->left,level-1);
     return;
 }
 int main(){
@@ -41,8 +53,10 @@ int main(){
     g->right = h;
     h->left = i;
 
-    int level = 1;
+    int level = 3;
 
     PrintLevel(a,level);
+    cout<<endl;
+    PrintLevelRtoL(a,level);
     return 0;
 }
